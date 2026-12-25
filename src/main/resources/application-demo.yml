@@ -1,0 +1,17 @@
+# Demo only: in-memory database, stand-in CBS, made-up customers and public passwords. Listens on this computer only.
+spring:
+  datasource:
+    url: jdbc:h2:mem:bankshield;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  sql.init.mode: always
+  web.resources.static-locations: classpath:/demo/   # the demo page is served in this profile only
+server.address: 127.0.0.1
+bankshield:
+  max-clock-skew: 0s                     # lets the demo send a 02:10 payment at any time of day
+  resolve-every: 15s
+  cbs: {base-url: "http://unused", token: unused}
+  users:
+    - {name: channel, password: "{noop}channel", roles: [CHANNEL]}
+    - {name: asha, password: "{noop}asha", roles: [ANALYST]}
+    - {name: vikram, password: "{noop}vikram", roles: [APPROVER]}

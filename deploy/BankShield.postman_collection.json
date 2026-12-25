@@ -1,0 +1,258 @@
+{
+ "info": {
+  "name": "BankShield gateway demo",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://localhost:8085"
+  }
+ ],
+ "item": [
+  {
+   "name": "1 Usual payment",
+   "request": {
+    "method": "POST",
+    "auth": {
+     "type": "basic",
+     "basic": [
+      {
+       "key": "username",
+       "value": "channel",
+       "type": "string"
+      },
+      {
+       "key": "password",
+       "value": "channel",
+       "type": "string"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/v1/payments",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"paymentId\": \"PM-1\",\n  \"customerId\": \"CUST1\",\n  \"channel\": \"MOBILE\",\n  \"rail\": \"IMPS\",\n  \"amount\": 9000,\n  \"currency\": \"INR\",\n  \"debitAccountToken\": \"acc_1\",\n  \"beneficiaryToken\": \"ben_landlord\",\n  \"deviceId\": \"dev_usual\",\n  \"city\": \"Kochi\",\n  \"remoteAccessActive\": false\n}"
+    }
+   }
+  },
+  {
+   "name": "2 Large payment, new payee and phone (held)",
+   "request": {
+    "method": "POST",
+    "auth": {
+     "type": "basic",
+     "basic": [
+      {
+       "key": "username",
+       "value": "channel",
+       "type": "string"
+      },
+      {
+       "key": "password",
+       "value": "channel",
+       "type": "string"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/v1/payments",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"paymentId\": \"PM-2\",\n  \"customerId\": \"CUST1\",\n  \"channel\": \"MOBILE\",\n  \"rail\": \"IMPS\",\n  \"amount\": 480000,\n  \"currency\": \"INR\",\n  \"debitAccountToken\": \"acc_1\",\n  \"beneficiaryToken\": \"ben_new\",\n  \"deviceId\": \"dev_new\",\n  \"city\": \"Kochi\",\n  \"remoteAccessActive\": false\n}"
+    }
+   }
+  },
+  {
+   "name": "3 Held cases",
+   "request": {
+    "method": "GET",
+    "auth": {
+     "type": "basic",
+     "basic": [
+      {
+       "key": "username",
+       "value": "asha",
+       "type": "string"
+      },
+      {
+       "key": "password",
+       "value": "asha",
+       "type": "string"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/v1/cases"
+   }
+  },
+  {
+   "name": "4 Analyst proposes release",
+   "request": {
+    "method": "POST",
+    "auth": {
+     "type": "basic",
+     "basic": [
+      {
+       "key": "username",
+       "value": "asha",
+       "type": "string"
+      },
+      {
+       "key": "password",
+       "value": "asha",
+       "type": "string"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/v1/cases/PM-2/decision",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"action\": \"RELEASE\",\n  \"reason\": \"Customer confirmed by phone\"\n}"
+    }
+   }
+  },
+  {
+   "name": "5 Second person approves",
+   "request": {
+    "method": "POST",
+    "auth": {
+     "type": "basic",
+     "basic": [
+      {
+       "key": "username",
+       "value": "vikram",
+       "type": "string"
+      },
+      {
+       "key": "password",
+       "value": "vikram",
+       "type": "string"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/v1/cases/PM-2/approval",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"approve\": true\n}"
+    }
+   }
+  },
+  {
+   "name": "6 Payment status",
+   "request": {
+    "method": "GET",
+    "auth": {
+     "type": "basic",
+     "basic": [
+      {
+       "key": "username",
+       "value": "channel",
+       "type": "string"
+      },
+      {
+       "key": "password",
+       "value": "channel",
+       "type": "string"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/v1/payments/PM-2"
+   }
+  },
+  {
+   "name": "7 Fraud-list payee (rejected)",
+   "request": {
+    "method": "POST",
+    "auth": {
+     "type": "basic",
+     "basic": [
+      {
+       "key": "username",
+       "value": "channel",
+       "type": "string"
+      },
+      {
+       "key": "password",
+       "value": "channel",
+       "type": "string"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/v1/payments",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"paymentId\": \"PM-3\",\n  \"customerId\": \"CUST1\",\n  \"channel\": \"MOBILE\",\n  \"rail\": \"IMPS\",\n  \"amount\": 500,\n  \"currency\": \"INR\",\n  \"debitAccountToken\": \"acc_1\",\n  \"beneficiaryToken\": \"ben_blocked\",\n  \"deviceId\": \"dev_usual\",\n  \"city\": \"Kochi\",\n  \"remoteAccessActive\": false\n}"
+    }
+   }
+  },
+  {
+   "name": "8 Verify audit trail",
+   "request": {
+    "method": "GET",
+    "auth": {
+     "type": "basic",
+     "basic": [
+      {
+       "key": "username",
+       "value": "asha",
+       "type": "string"
+      },
+      {
+       "key": "password",
+       "value": "asha",
+       "type": "string"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/v1/audit/verify"
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+# Production settings. Everything secret comes from environment variables; the app does not start without them.
+spring:
+  application.name: bankshield-gateway
+  datasource:
+    url: ${BANKSHIELD_DB_URL}            # jdbc:oracle:thin:@//host:1521/service
+    username: ${BANKSHIELD_DB_USER}
+    password: ${BANKSHIELD_DB_PASSWORD}
+  mvc.problemdetails.enabled: true
+  sql.init.mode: never                   # a DBA runs schema.sql on Oracle
+server:
+  port: 8085
+  shutdown: graceful
+bankshield:
+  zone: Asia/Kolkata
+  second-approval-from: 200000
+  step-up-valid-for: 10m
+  max-clock-skew: 15m
+  resolve-every: 1m
+  cbs:
+    base-url: ${BANKSHIELD_CBS_URL}
+    token: ${BANKSHIELD_CBS_TOKEN}
+    connect-timeout: 2s
+    read-timeout: 10s
+    resend-when-no-record: false         # turn on only after CBS is proven to refuse a repeated payment ID
+  rules:
+    version: r1.0
+    step-up-from: 30
+    hold-from: 60
+    many-payers: 25
+    remote-access: 25
+    new-beneficiary: 20
+    high-amount: 20
+    new-device: 20
+    unusual-hour-or-city: 10
+    anomaly-max: 20
+    short-history: 30
+    payers-in24h: 10
+    amount-multiple: 5
+    min-history: 30
+    low-value-limit: 10000
+  users:
+    - {name: "${BANKSHIELD_CHANNEL_USER}", password: "${BANKSHIELD_CHANNEL_HASH}", roles: [CHANNEL]}
+    - {name: "${BANKSHIELD_ANALYST_USER}", password: "${BANKSHIELD_ANALYST_HASH}", roles: [ANALYST]}
+    - {name: "${BANKSHIELD_APPROVER_USER}", password: "${BANKSHIELD_APPROVER_HASH}", roles: [APPROVER]}

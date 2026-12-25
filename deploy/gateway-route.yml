@@ -1,0 +1,21 @@
+# Add to the bank's existing Spring Cloud Gateway (WebFlux flavour).
+# Older releases use spring.cloud.gateway.routes instead of spring.cloud.gateway.server.webflux.routes.
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            response-timeout: 20s        # longer than BankShield's 10s wait for CBS
+          routes:
+            - id: bankshield-payments
+              uri: ${BANKSHIELD_URI}
+              predicates:
+                - Path=/api/v1/payments,/api/v1/payments/{id}
+                - Method=GET,POST
+              filters:
+                # The gateway checks the channel's own login first, then signs in to BankShield itself.
+                - SetRequestHeader=Authorization, Basic ${BANKSHIELD_BASIC_AUTH}
+                # Do not add a Retry filter for POST.
+            # Not routed on purpose: /step-up, /cases and /audit. If /step-up were public, a fraudster could
+            # report the extra check as passed. Only the bank's own authentication server may call it, internally.
